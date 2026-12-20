@@ -274,3 +274,11 @@
     body, #hearts, #s3::before, #s3::after, .frame img, .placeholder, .big-heart, .intro::before, .chapter-heart, .spark{ animation:none !important; }
     #hearts{ display:none; }
   }
+
+  .test-countdown{
+    margin-top:16px;padding:9px 14px;border:1px solid rgba(168,41,79,.28);border-radius:999px;
+    color:var(--rose-deep);background:rgba(255,248,240,.58);font:600 .78rem var(--body);cursor:pointer;
+  }
+  .test-countdown:hover{background:var(--cream)}
+  .test-countdown:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+  .test-countdown:disabled{opacity:.65;cursor:wait}

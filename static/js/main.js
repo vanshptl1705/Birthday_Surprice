@@ -108,6 +108,7 @@ function unlock(celebrate){
   unlocked = true;
   clearInterval(timer);
   $("countdown").hidden = true;
+  $("testCountdownBtn").hidden = true;
   $("waiting").textContent = "It's time, my love ♡";
   setTimeout(() => { goTo("s2"); setTimeout(typeGreeting, 600); }, 1700);
   if (celebrate){
@@ -125,6 +126,15 @@ function tick(celebrate = true){
 timer = setInterval(tick, 250);
 tick(false);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+
+$("testCountdownBtn").addEventListener("click", () => {
+  CONFIG.unlockAt = new Date(Date.now() + 5000);
+  $("countdown").hidden = false;
+  $("testCountdownBtn").disabled = true;
+  $("testCountdownBtn").textContent = "Test running…";
+  $("waiting").textContent = "Your surprise is almost ready…";
+  tick(false);
+});
 
 /* ---------- greeting typewriter ---------- */
 let typing;
