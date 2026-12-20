@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbe4e8">
+  <meta name="robots" content="noindex, nofollow">
+  <title style="font-family: 'Times New Roman', Times, serif;">Happy Birthday Mine🦋🌷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/experience.css') }}">
+  <script id="birthday-config" type="application/json">{{ config|tojson }}</script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="greetingHeart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8fa8"/>
+      <stop offset=".52" stop-color="#df416e"/>
+      <stop offset="1" stop-color="#9f1e48"/>
+    </linearGradient>
+  </defs>
+  <symbol id="heart" viewBox="0 0 32 29">
+    <path d="M16 28.5C6.5 21 1 15.6 1 9.2 1 4.4 4.6 1 9 1c2.9 0 5.5 1.600 7 4.200C17.500 2.600 20.100 1 23 1c4.400 0 8 3.400 8 8.200 0 6.400-5.500 11.800-15 19.300z"/>
+  </symbol>
+</svg>
+
+<div id="hearts" aria-hidden="true"></div>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="s1">
+  <div class="inner fade">
+    <h1>Are you ready baby?</h1>
+    <div class="calendar">
+      <div class="tape"></div>
+      <div class="month" id="month"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <p class="waiting" id="waiting">Something special is waiting for you...</p>
+    <div class="countdown" id="countdown" role="timer">
+      <div class="unit"><strong id="d">--</strong><small>Days</small></div>
+      <div class="unit"><strong id="h">--</strong><small>Hours</small></div>
+      <div class="unit"><strong id="m">--</strong><small>Minutes</small></div>
+      <div class="unit"><strong id="s">--</strong><small>Seconds</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="s2">
+  <div class="inner">
+    <div class="greeting-art">
+      <svg class="big-heart" viewBox="0 0 32 29" aria-hidden="true"><use href="#heart"/></svg>
+      <h1 id="greeting" aria-live="polite"><span id="line1"></span><span id="line2"></span></h1>
+    </div>
+    <button class="btn" id="storyBtn">See our story</button>
+  </div>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="s3" aria-label="Our photo story">
+  <div class="bars" id="bars"></div>
+  <div id="stage"></div>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="s4">
+  <div class="inner">
+    <h2>One last thing...</h2>
+    <button class="envelope" id="envelope" aria-label="Open your letter">
+      <span class="env-back"></span>
+      <span class="env-paper"></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="seal"><svg viewBox="0 0 32 29"><use href="#heart"/></svg></span>
+    </button>
+    <p class="tap-note" id="tapNote">tap to open</p>
+    <div class="letter" id="letter" hidden>
+      <div class="tape"></div>
+      <p id="letterText"></p>
+      <div class="sign"><span id="signOff">Forever yours,</span><strong id="signName"></strong></div>
+    </div>
+    <button class="btn" id="replayBtn" hidden>Replay our story</button>
+  </div>
+</section>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<button id="mute" aria-label="Mute music" hidden>
+  <svg viewBox="0 0 24 24">
+    <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+    <path class="on" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/>
+    <path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/>
+  </svg>
+</button>
+
+<audio id="audio" loop preload="auto"></audio>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Our Memories · A Birthday for Her{% endblock %}{% block content %}
+<section class="subpage container">
+  <header class="section-heading text-center"><div class="eyebrow">LITTLE MOMENTS, BIG FEELINGS</div><h1>Our memories</h1><p>A few snapshots of the moments I never want to forget.</p></header>
+  <div class="row g-4 memory-grid">
+    <div class="col-12 col-md-6"><article class="memory-card memory-pink"><div class="memory-art">☀️<span>✦</span></div><div class="memory-caption"><small>THE BEGINNING</small><h2>The day we met</h2><p>I didn’t know it then, but that day was the start of something wonderful.</p></div></article></div>
+    <div class="col-12 col-md-6"><article class="memory-card memory-lilac"><div class="memory-art">☕<span>♡</span></div><div class="memory-caption"><small>THE LITTLE THINGS</small><h2>Our long talks</h2><p>One cup of coffee, a thousand stories, and somehow never enough time.</p></div></article></div>
+    <div class="col-12 col-md-6"><article class="memory-card memory-yellow"><div class="memory-art">🌷<span>✿</span></div><div class="memory-caption"><small>A FAVORITE DAY</small><h2>That perfect afternoon</h2><p>Nothing fancy. Just us, laughing until our cheeks hurt.</p></div></article></div>
+    <div class="col-12 col-md-6"><article class="memory-card memory-blue"><div class="memory-art">🌙<span>✦</span></div><div class="memory-caption"><small>MORE TO COME</small><h2>Every next adventure</h2><p>My favorite memories are still ahead of us. Here’s to making more.</p></div></article></div>
+  </div>
+  <div class="page-next text-center"><a href="{{ url_for('reasons') }}">Next: all the reasons <span>→</span></a></div>
+</section>{% endblock %}
