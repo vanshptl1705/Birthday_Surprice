@@ -12,7 +12,7 @@ app = Flask(__name__)
 def birthday_config():
     """Build the personal content used by the birthday experience."""
     birthday_at = datetime.fromisoformat(
-        os.environ.get("BIRTHDAY_AT", "2026-12-19T00:00:00+05:30")
+        os.environ.get("BIRTHDAY_AT", "2026-12-21T00:00:00+05:30")
     )
     return {
         "herName": os.environ.get("HER_NAME", "Frennuuu"),
