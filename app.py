@@ -11,12 +11,10 @@ app = Flask(__name__)
 
 def birthday_config():
     """Build the personal content used by the birthday experience."""
-    birthday_at = datetime.fromisoformat(
-        os.environ.get("BIRTHDAY_AT", "2026-12-21T00:00:00+05:30")
-    )
+    birthday_at = datetime.fromisoformat("2026-01-01T00:00:00+05:30")
     return {
-        "herName": os.environ.get("HER_NAME", "Frennuuu"),
-        "yourName": os.environ.get("YOUR_NAME", "Vasu"),
+        "herName": os.environ.get("HER_NAME", "Dear"),
+        "yourName": os.environ.get("YOUR_NAME", "..."),
         "unlockAt": birthday_at.isoformat(),
         "music": os.environ.get("BIRTHDAY_MUSIC", ""),
         "musicVolume": 0.35,
@@ -25,24 +23,22 @@ def birthday_config():
             {
                 "chapter": "",
                 "lines": ["I was nervous before I met you,", "but the second I saw you...", "everything felt okay.", "Thank you for coming into my life.", "The day we met ♡"],
-                "photo": "/static/images/memory-1.PNG", "date": "2 Sept 2026", "caption": "The day we met ♡",
+                "date": "[Date]", "caption": "[Memories]",
             },
             {
                 "chapter": "",
-                "singleLine": True,
-                "lines": ["The celebrations, the outfits, the smiles,", "and you making everything brighter.", "Some moments are simply unforgettable.", "A little piece of our story.", "With you ♡"],
-                "photo": "/static/images/memory-2.JPG", "date": "25 Sept 2026 · 18 Oct 2026", "caption": "With you ♡",
+                "lines": ["Nervous smiles, endless talks,", "and time that just disappeared.", "I didn't want that night to end.", "Our first date ♡"],
+                "date": "[Date]", "caption": "[Memories]",
             },
             {
                 "chapter": "",
-                "singleLine": True,
-                "lines": ["We didn't need a perfect view,", "we only needed each other.", "The sunset looks beautiful,", "and I fell for you a little more.", "That evening ♡"],
-                "photo": "/static/images/memory-3.JPG", "date": "12 Nov 2026", "caption": "That evening ♡",
+                "lines": ["New places look better", "when you're beside me.", "Every road, every view,", "every little detour,", "was perfect with you ♡"],
+                "date": "[Date]", "caption": "[Memories]",
             },
         ],
         "letter": os.environ.get(
             "BIRTHDAY_LETTER",
-            "My love,\n\nYou’re my favourite thought, my sweetest feeling, and the person my heart will always find its way to. Everytime, I want mine to be with you.\n\nMay this beautiful day be as special as you are.\nHappy Birthday, too Mine ♡",
+            "Happy Birthday ♡\nWishing you a wonderful year ahead.\nMay it bring joy and beautiful memories.",
         ),
     }
 
@@ -64,6 +60,6 @@ if __name__ == "__main__":
 
             webbrowser.open(address)
 
-    # Give Flask a moment to bind its local port before opening the page.
+    # Opening the page.
     threading.Timer(1, open_in_chrome).start()
     app.run(debug=os.environ.get("FLASK_DEBUG", "0") == "1")

@@ -145,7 +145,7 @@ function typeGreeting(){
   })();
 }
 
-/* ---------- photo story ---------- */
+/* ---------- memory story ---------- */
 const slides = CONFIG.slides, story = $("s3");
 const DURATION = CONFIG.secondsPerSlide * 1000;
 const CHAR_MS = 40, LINE_GAP = 500, HOLD_MS = 1100;
@@ -155,30 +155,16 @@ story.style.setProperty("--dur", CONFIG.secondsPerSlide + "s");
 $("bars").innerHTML = slides.map(() => '<div class="bar"><i></i></div>').join("");
 const fills = [...document.querySelectorAll(".bar i")];
 
-function buildPhotoCard(data, i){
+function buildMemoryCard(data, i){
   const card = document.createElement("figure");
-  card.className = "polaroid late" + (i === 0 ? " first-memory" : "");
+  card.className = "polaroid late";
   card.style.setProperty("--tilt", (i % 2 ? 2 : -2) + "deg");
-  card.innerHTML = '<div class="tape"></div><div class="frame"></div>' +
+  card.innerHTML = '<div class="tape"></div><div class="frame heart-frame">' + heartSVG + '</div>' +
     '<figcaption class="meta"><div class="date"></div><div class="caption"></div></figcaption>';
+  card.querySelector(".frame svg").classList.add("memory-heart");
   card.querySelector(".date").textContent = data.date;
   card.querySelector(".caption").textContent = data.caption;
 
-  const placeholder = () => {
-    const ph = document.createElement("div");
-    ph.className = "placeholder";
-    ph.innerHTML = heartSVG + "<em>a memory goes here</em><small></small>";
-    ph.querySelector("small").textContent = data.photo;
-    return ph;
-  };
-  if (data.photo){
-    const img = new Image();
-    img.alt = data.caption;
-    img.draggable = false;
-    img.onerror = () => img.replaceWith(placeholder());
-    card.querySelector(".frame").appendChild(img);
-    img.src = data.photo;
-  } else card.querySelector(".frame").appendChild(placeholder());
   return card;
 }
 function buildIntro(data){
@@ -239,12 +225,11 @@ function showSlide(i){
   index = i; elapsed = 0;
   fills.forEach((f, n) => f.style.transform = `scaleX(${n < i ? 1 : 0})`);
   const data = slides[i];
-  pendingCard = buildPhotoCard(data, i);
+  pendingCard = buildMemoryCard(data, i);
   const intro = buildIntro(data);
   total = introMs + DURATION;
   if (introMs){ phase = "text"; $("stage").replaceChildren(intro); renderText(); }
   else { phase = "text"; $("stage").replaceChildren(); revealPhoto(); }
-  if (slides[i + 1]?.photo) new Image().src = slides[i + 1].photo;
 }
 function loop(now){
   const dt = Math.min(now - last, 100);

@@ -156,45 +156,18 @@
   @keyframes storyTwinkle{ 0%,100%{opacity:0;transform:scale(.4)} 50%{opacity:.9;transform:scale(1)} }
   .polaroid.late{ animation-delay:.25s; }
   .polaroid{
-    --tilt:-2deg; position:relative; background:#fffdf9; padding:12px 12px 14px; border-radius:4px;
-    width:min(86vw, 380px, calc((100vh - 270px) * .8));
-    width:min(86vw, 380px, calc((100dvh - 270px) * .8));
-    min-width:230px; transform:rotate(var(--tilt));
-    box-shadow:0 22px 48px rgba(0,0,0,.38); animation:drop .7s cubic-bezier(.2,.8,.3,1.1) both;
+    --tilt:-2deg; position:relative; width:min(84vw, 360px, calc((100dvh - 230px) * .8));
+    background:#fffdf9; padding:12px 12px 14px; border:1px solid rgba(122,24,54,.12); border-radius:9px;
+    transform:rotate(var(--tilt)); box-shadow:0 22px 48px rgba(0,0,0,.3);
+    animation:drop .7s cubic-bezier(.2,.8,.3,1.1) both;
   }
   @keyframes drop{ from{opacity:0; transform:translateY(30px) rotate(0) scale(.94)} to{opacity:1; transform:rotate(var(--tilt))} }
-  .frame{ position:relative; aspect-ratio:4/5; overflow:hidden; background:var(--blush); }
-  /* Keep the first portrait photo intact instead of cropping out the handhold. */
-  .first-memory{
-    width:min(86vw, 340px, calc((100dvh - 200px) * .5625));
-    padding:10px 10px 13px; border-radius:7px;
-    box-shadow:0 20px 44px rgba(0,0,0,.4);
-  }
-  .first-memory .frame{ aspect-ratio:9/16; background:#e8d5cf; }
-  .first-memory .frame img{ animation:none; object-fit:cover; object-position:center; }
-  .first-memory .meta{ padding-top:9px; }
-  .first-memory .meta .date{ letter-spacing:.12em; }
-  .first-memory .meta .caption{ font-size:1.55rem; }
-  /* Slides 2 and 3 are full-height phone portraits; show the whole photo. */
-  .polaroid:not(.first-memory){
-    width:min(86vw, 380px, calc((100dvh - 250px) * .5625));
-  }
-  .polaroid:not(.first-memory) .frame{ aspect-ratio:9/16; background:#e8d5cf; }
-  .polaroid:not(.first-memory) .frame img{ animation:none; object-fit:contain; object-position:center; }
-  .frame img, .placeholder{ position:absolute; inset:0; width:100%; height:100%; animation:zoom var(--dur) ease-out forwards; }
-  .frame img{ object-fit:cover; pointer-events:none; -webkit-user-drag:none; }
-  @keyframes zoom{ from{transform:scale(1)} to{transform:scale(1.14)} }
-  .placeholder{
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--rose-deep);
-    background:radial-gradient(circle at 30% 25%,#fff3ea,transparent 55%),linear-gradient(145deg,#fbe4e8,#eea5b6);
-  }
-  .placeholder svg{ width:70px; fill:var(--rose); opacity:.75; }
-  .placeholder em{ font-family:var(--hand); font-style:normal; font-size:1.5rem; }
-  .placeholder small{ font-size:.75rem; font-weight:600; }
+  .frame{ position:relative; aspect-ratio:4/5; overflow:hidden; border-radius:5px; background:var(--blush); }
+  .frame.heart-frame{ display:grid; place-items:center; background:radial-gradient(circle at 50% 40%,#fffaf7,#f5e7e9 62%,#eee6ef); }
+  .memory-heart{ display:block; width:clamp(44px,14vw,60px); height:auto; fill:#211d20; filter:drop-shadow(0 4px 7px rgba(33,29,32,.18)); }
   .meta{ text-align:center; padding-top:10px; }
   .meta .date{ font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--rose); }
   .meta .caption{ font-family:var(--hand); font-size:1.65rem; line-height:1.15; margin-top:3px; overflow-wrap:anywhere; }
-  .held .frame img, .held .placeholder{ animation-play-state:paused; }
   .hint{
     position:absolute; bottom:calc(env(safe-area-inset-bottom) + 14px); width:100%; text-align:center;
     color:var(--cream); opacity:.75; font-size:.75rem; font-weight:600; pointer-events:none;
@@ -271,6 +244,6 @@
     .unit{ padding:6px 2px; } .unit strong{ font-size:1.45rem; }
   }
   @media (prefers-reduced-motion:reduce){
-    body, #hearts, #s3::before, #s3::after, .frame img, .placeholder, .big-heart, .intro::before, .chapter-heart, .spark{ animation:none !important; }
+    body, #hearts, #s3::before, #s3::after, .big-heart, .intro::before, .chapter-heart, .spark, .memory-heart{ animation:none !important; }
     #hearts{ display:none; }
   }
